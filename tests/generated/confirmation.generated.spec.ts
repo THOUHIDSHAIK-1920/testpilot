@@ -1,31 +1,30 @@
 /**
- * Auto-generated Playwright specification by Module 1 (AI Script Generator).
+ * Auto-generated Playwright TypeScript Specification
  * Module: Confirmation
- * Test Cases: TC-GEN-010
+ * Test Cases: TC-001
  */
 import { test, expect } from '../../src/fixtures/testFixture';
 
 test.describe("AI Generated — Confirmation Suite", () => {
-  test("[TC-GEN-010] End-to-end movie ticket booking displays confirmation reference and total @smoke @regression", async ({
+  test("[TC-001] Book seats E7 and E8 for Interstellar Odyssey and pay by card @smoke @regression", async ({
     loginPage,
-    movieListPage,
-    movieDetailsPage,
-    showtimePage,
-    seatMapPage,
+    moviePage,
+    seatSelectionPage,
     paymentPage,
     confirmationPage,
   }) => {
-    // Step 1: Sign in as alice@cinebook.com
-    // Step 2: Choose Interstellar Odyssey and showtime ST-101
-    // Step 3: Select seats F1 and F2 and proceed to payment
-    // Step 4: Submit valid mock card details and verify booking confirmation reference CB-* and $28.00 total
+    // Step 1: Navigate to CineBook Pro login page and sign in as alice@cinebook.com.
+    // Step 2: Select movie "Interstellar Odyssey" and click Select Showtime.
+    // Step 3: Choose showtime ST-101 to open the 10x10 seat map.
+    // Step 4: Select seats E7 and E8 and verify dynamic total equals $28.00.
+    // Step 5: Proceed to Payment, submit valid card details, and verify Booking ID (CB-*) is displayed.
 
     await loginPage.loginAsDefaultUser();
-    await movieListPage.openMovieDetails(1);
-    await movieDetailsPage.clickSelectShowtime();
-    await showtimePage.selectShowtime("ST-101");
-    await seatMapPage.selectSeats(["F1","F2"]);
-    await seatMapPage.proceedToPayment();
+    await moviePage.openMovieDetails(1);
+    await moviePage.clickSelectShowtime();
+    await moviePage.selectShowtime("ST-101");
+    await seatSelectionPage.selectSeats(["E7","E8"]);
+    await seatSelectionPage.proceedToPayment();
     await paymentPage.payWithValidCard('Alice Johnson');
     const banner = await confirmationPage.getConfirmationBanner();
     await expect(banner, 'BUG-04: Booking confirmation banner must be visible').toBeVisible();

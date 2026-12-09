@@ -1,195 +1,140 @@
 # AI-Powered Intelligent Software Testing Framework for Movie Ticket Booking Applications Using Hybrid AI and Playwright Automation
 
-An end-to-end, hybrid AI test automation framework combining **LLM-driven test design & script generation**, **Playwright + TypeScript Page Object Model with visual & DOM testing**, a **Python FastAPI + scikit-learn microservice** for **ML self-healing locators (TF-IDF + cosine similarity + DOM tree path + Agglomerative/KMeans clustering)** and **RandomForest bug prediction**, **AI Root-Cause Analysis (RCA)**, and an **interactive HTML intelligence dashboard**.
+A full-stack, SaaS-grade intelligent software testing platform combining **LLM-driven test case design & root-cause analysis** (with transparent deterministic/rule-based fallbacks), **Python FastAPI + scikit-learn ML self-healing locators** (TF-IDF + Cosine similarity + DOM tree path + Agglomerative/K-Means clustering), **Playwright TypeScript Page Object automation**, **pixelmatch visual seat map validation**, **SQLite persistence**, and a **React + Tailwind + Recharts + Framer Motion analytics dashboard**.
 
 ---
 
-## System Architecture
+## Architecture Overview
 
-```mermaid
-flowchart TD
-    S["Plain-English Scenarios (/scenarios)"] --> TCG["Module 1: testCaseGenerator.ts"]
-    TCG --> LLM["Pluggable LLM Client (Gemini / OpenAI / Mock)"]
-    LLM --> TCJSON["reports/testcases.json"]
-    TCJSON --> SG["Module 1: scriptGenerator.ts"]
-    SG --> GEN["tests/generated/*.spec.ts"]
-    SG --> VAL["tsc + Playwright --list Validation"]
-    GEN --> COV["coverageMapper.ts -> reports/coverage.json"]
-    MAN["tests/manual/*.spec.ts"] --> COV
+The platform cleanly separates four independent components so the React UI can be deployed to **Vercel** while the Node/Playwright worker, Python ML engine, and Movie Booking SUT run locally or on separate backend containers:
 
-    subgraph EXEC ["Module 2: Playwright Execution & Self-Healing"]
-        PW["Playwright Test Runner (4 Workers, @smoke/@regression)"]
-        PO["Page Objects (src/pages/*) + Custom Fixture"]
-        SH["SelfHealingEngine (DOM Snapshots + Candidate Extraction)"]
-        VIS["Visual Seat Map (toHaveScreenshot) + DOM Assertions"]
-        PW --> PO --> SH
-        PO --> VIS
-    end
+| Component | Path | Port | Responsibility |
+| :--- | :--- | :---: | :--- |
+| **Testing Platform UI** | `/frontend` | `5173` | React + TypeScript + Vite + Tailwind + Lucide + Recharts + Framer Motion SaaS UI (8 pages) |
+| **Platform Backend & Playwright Worker** | `/backend` | `4100` | Node.js + Express + SQLite (`backend/data/framework.db`), REST APIs, spec compiler (`tsc` + `--list`), Playwright runner, `pixelmatch` visual diffing, report exports |
+| **Python ML Service** | `/ai-service` | `8100` | FastAPI + scikit-learn (`TfidfVectorizer`, `cosine_similarity`, `AgglomerativeClustering`, `KMeans`, `RandomForestClassifier`) |
+| **Demo Movie Booking SUT** | `/sut` | `3100` | React + Vite + Express + SQLite (`sut/cinema.db`) — 7 views with Locator-Change Mode (`v2`) & 8 toggleable bugs |
+| **Playwright POM & Specs** | `/src`, `/tests` | — | Page Objects (`LoginPage`, `MoviePage`, `SeatSelectionPage`, `PaymentPage`, `ConfirmationPage`), self-healing fixtures, custom reporter |
 
-    GEN --> PW
-    MAN --> PW
+---
 
-    subgraph SUT ["Demo SUT (/sut - Express + SQLite)"]
-        UI["7 Pages: Login, Movies, Details, Showtimes, 10x10 Seat Map, Payment, Confirmation"]
-        LC["Locator-Change Mode (Mutates IDs/Classes/TestIDs)"]
-        BI["Bug-Injection Mode (8 Known Defects: BUG-01..BUG-08)"]
-        DB["SQLite (sut/cinema.db)"]
-        UI --> DB
-    end
+## Key Modules Implemented
 
-    PO <--> UI
+1. **Module 1: AI Test Case Design & Planning (`/generator`)**
+   - Converts plain-English movie booking scenarios (e.g., *"User logs in, selects a movie, chooses two seats E7 and E8, completes payment using a card and receives a booking confirmation."*) into Positive, Negative, and Boundary test cases.
+   - Clearly tags generation source (`LLM (Gemini)`, `LLM (OpenAI)`, or `Rule-Based Fallback` — never disguising fallback rules as live LLM output).
+   - Supports inline editing, creation, deletion, scenario regeneration, JSON/CSV export, and **Playwright TypeScript spec compilation + validation** (`tsc --noEmit` + `npx playwright test --list`), calculating Generation Accuracy (`Valid runnable tests / Total generated tests × 100`).
 
-    subgraph AI ["Python FastAPI AI Microservice (/ai-service)"]
-        HEAL["POST /heal (TF-IDF + Cosine + Tree Path + Agglomerative/KMeans)"]
-        PRED["POST /predict & /train (RandomForestClassifier)"]
-    end
+2. **Module 2: Playwright Automation & Demo Movie Booking SUT (`/execution` & `/sut`)**
+   - Full React + Express + SQLite movie booking application: Login → Movie Listing → Movie Details → Showtime Selection → Interactive 10×10 Seat Map (Available / Selected / Booked) → Payment → Booking Confirmation (`CB-*`).
+   - Enforces pre-booked seat protection, max 6 seats per booking, dynamic price calculation, and card validation (all toggleable via **Bug-Injection Mode** to demonstrate real defect detection).
+   - Supports Smoke (`@smoke`), Regression (`@regression`), Parallel Workers (`1–8`), Retries (`0–3`), and live Playwright stdout & artifact streaming.
 
-    SH <--> HEAL
-    SH --> HLOG["reports/healing.json & dom-snapshots.json"]
+3. **ML Self-Healing Locators (`/healing`)**
+   - Captures DOM features (`tag`, `id`, `classes`, `text`, `attributes`, `parentPath`, `siblings`) and queries Python FastAPI `POST /heal`.
+   - Computes TF-IDF n-gram cosine similarity, structural DOM tree path LCS similarity, semantic attribute score, and Agglomerative/K-Means clustering.
+   - Applies a configurable confidence threshold: heals when score ≥ threshold (e.g., `#pay-btn` → `[data-testid="pay-now"]`), and cleanly rejects & reports the original failure when confidence is insufficient.
 
-    subgraph REP ["Module 3: Reporting & Analytics"]
-        CREP["Custom Playwright Reporter -> reports/results.json"]
-        RCA["rcaAnalyzer.ts (Error + Stack + Logs + DOM Diff -> LLM)"]
-        MET["metricsEngine.ts (7 KPIs + History)"]
-        DASH["dashboardGenerator.ts -> reports/dashboard.html"]
-    end
+4. **Visual Seat Map Validation (`/visual`)**
+   - Launches headless Playwright on the 10×10 seat grid, compares against stored baseline PNGs using `pixelmatch`, generates a visual diff highlight overlay, and verifies DOM invariants (Available / Selected / Booked counts, booked-seat lock, and dynamic total price).
 
-    PW --> CREP
-    CREP --> RCA --> LLM
-    RCA --> MET
-    MET <--> PRED
-    MET --> DASH
+5. **Module 3: AI Root-Cause Analysis (`/rca`)**
+   - Collects failure errors, stack traces, browser console logs, API network logs, and DOM snapshots.
+   - Classifies every failure into one of 5 categories (`Locator change`, `Application bug`, `Data issue`, `Timing issue`, `Environment issue`) with probable root cause, suggested fix, severity, and transparent LLM vs Deterministic Fallback badge.
+
+6. **Reporting & Analytics Dashboard (`/overview` & `/analytics`)**
+   - Computes all KPIs and 6 Recharts visualizations strictly from persisted SQLite execution runs (showing honest empty states before executions exist).
+   - Supports one-click **HTML**, **JSON**, and **CSV** report downloads.
+
+---
+
+## Windows Setup & Execution Commands
+
+### Prerequisites
+- **Node.js** `v22+` (uses built-in `node:sqlite`) and **npm**
+- **Python** `3.10+` with `venv` and `pip`
+
+### 1. Clone & Configure Environment
+```powershell
+cd C:\smilewell\movie-ticket-ai-testing
+Copy-Item .env.example .env
+# Optional: Edit .env to set LLM_PROVIDER=gemini (GEMINI_API_KEY=...) or LLM_PROVIDER=openai (OPENAI_API_KEY=...)
 ```
 
----
-
-## Project Structure
-
-```
-movie-ticket-ai-testing/
-├── sut/                          # Demo Movie Ticket Booking SUT (Express + SQLite)
-│   ├── db.js                     # SQLite schema & deterministic seed data (6 movies, 10x10 seats)
-│   ├── server.js                 # REST API with locatorChange & bugInjection runtime flags
-│   └── public/                   # 7-view SPA (index.html, styles.css, app.js)
-├── ai-service/                   # Python FastAPI + scikit-learn microservice
-│   ├── main.py                   # /health, /heal, /train, /predict endpoints
-│   ├── healing_engine.py         # TF-IDF + Cosine + Tree Path + Agglomerative/KMeans clustering
-│   ├── bug_predictor.py          # RandomForestClassifier bug risk predictor
-│   └── requirements.txt
-├── scenarios/                    # 10 plain-English movie booking user scenarios
-├── src/
-│   ├── config.ts                 # Centralized env/path configuration
-│   ├── types/index.ts            # Shared TypeScript interfaces
-│   ├── ai/
-│   │   ├── llmClient.ts          # Pluggable Gemini / OpenAI / Mock LLM client
-│   │   ├── testCaseGenerator.ts  # Scenario -> schema-validated reports/testcases.json
-│   │   ├── scriptGenerator.ts    # testcases.json -> tests/generated/*.spec.ts + tsc/dry-run check
-│   │   ├── coverageMapper.ts     # Page/feature coverage -> reports/coverage.json
-│   │   └── rcaAnalyzer.ts        # Failure telemetry -> LLM RCA -> reports/rca.json
-│   ├── pages/                    # Centralized Page Object classes for all 7 pages
-│   ├── fixtures/
-│   │   ├── selfHealing.ts        # DOM snapshot recorder + FastAPI /heal client
-│   │   └── testFixture.ts        # Custom Playwright fixture with console/network/DOM capture
-│   ├── reporters/
-│   │   └── customReporter.ts     # Custom Playwright reporter -> reports/results.json
-│   └── reporting/
-│       ├── metricsEngine.ts      # Computes all 7 metrics + calls /predict
-│       └── dashboardGenerator.ts # Builds interactive Chart.js reports/dashboard.html
-├── tests/
-│   ├── manual/                   # Hand-written baseline & visual seat-map specs
-│   └── generated/                # Auto-generated Playwright specs from Module 1
-├── scripts/                      # setup, start:sut, start:ai, report, and run:all pipeline
-└── reports/                      # JSON reports & interactive HTML dashboard
-```
-
----
-
-## Demo SUT Features & 8 Injected Defects
-
-The **CineBook Pro** SUT (`/sut`) implements 7 complete pages: **Login**, **Movie List**, **Movie Details**, **Showtime/Theatre Selection**, **10×10 Seat Map** (available / selected / booked states), **Mock Payment**, and **Booking Confirmation**.
-
-- **Locator-Change Mode** (`LOCATOR_CHANGE=true` or `?locatorChange=true`): Renames element `id`, `data-testid`, and CSS class attributes across all 7 pages to refactored `*-v2` identifiers to simulate breaking UI changes.
-- **Bug-Injection Mode** (`BUG_INJECTION=true` or `?bugs=true`): Activates 8 known defects:
-
-| Bug ID | Code | Module | Injected Fault Behavior |
-| :--- | :--- | :--- | :--- |
-| `BUG-01` | `booked_seat_selectable` | SeatMap | Pre-booked seats become clickable/selectable instead of disabled. |
-| `BUG-02` | `wrong_total_price` | SeatMap | Total price adds an erroneous `+$15.00` phantom surcharge. |
-| `BUG-03` | `no_seat_limit_validation` | SeatMap | Selecting > 6 seats is permitted without triggering the max-seat error. |
-| `BUG-04` | `missing_confirmation` | Confirmation | Confirmation banner and `CB-*` booking reference ID are omitted. |
-| `BUG-05` | `empty_login_bypass` | Login | Empty/invalid credentials bypass login validation without error. |
-| `BUG-06` | `broken_movie_search` | MovieList | Movie search and genre filter return all 6 movies unfiltered. |
-| `BUG-07` | `invalid_card_accepted` | Payment | Invalid card number / CVV is accepted without validation error. |
-| `BUG-08` | `showtime_soldout_selectable` | Showtime | Sold-out showtime (`ST-103`) button stays enabled and clickable. |
-
----
-
-## Prerequisites & Setup
-
-- **Node.js** v22+ (uses built-in `node:sqlite`) and **npm**
-- **Python** 3.10+ with `venv` and `pip`
-
-```bash
-# 1. Install Node.js & Playwright dependencies
-npm install
-
-# 2. Create Python virtualenv, install FastAPI + scikit-learn, and install Playwright Chromium
+### 2. Full Setup (Installs Frontend, Backend, SUT, Python `.venv`, and Playwright Chromium)
+```powershell
 npm run setup
-
-# 3. (Optional) Configure an LLM API key; defaults to deterministic Mock LLM when unset
-cp .env.example .env
-# Edit .env to set LLM_PROVIDER=gemini (GEMINI_API_KEY=...) or LLM_PROVIDER=openai (OPENAI_API_KEY=...)
 ```
 
----
-
-## How to Run
-
-### Full End-to-End Pipeline (Recommended)
-Starts both the FastAPI AI microservice and Express + SQLite SUT, runs Module 1 generation, executes **Run 1 (Normal Clean Mode)** and **Run 2 (Locator-Change + 8-Bug-Injection Mode)**, computes all metrics, runs RCA & RandomForest bug prediction, builds `reports/dashboard.html`, and shuts down servers cleanly:
-
-```bash
-npm run run:all
+### 3. Run All 4 Services Together (Local Development)
+```powershell
+npm run dev
 ```
+This starts:
+- **SaaS Testing Platform UI**: `http://localhost:5173`
+- **Demo Movie Booking SUT**: `http://127.0.0.1:3100`
+- **Platform REST API**: `http://127.0.0.1:4100/api/health`
+- **Python FastAPI ML Service**: `http://127.0.0.1:8100/health`
 
-### Individual Commands
-
-| Command | Description |
+### Individual Service & Test Commands
+| Command | Purpose |
 | :--- | :--- |
-| `npm run setup` | Sets up Python `.venv`, installs `ai-service/requirements.txt`, and installs Playwright Chromium. |
-| `npm run start:sut` | Starts the Express + SQLite CineBook Pro SUT on `http://127.0.0.1:3100`. |
-| `npm run start:ai` | Starts the Python FastAPI + scikit-learn AI service on `http://127.0.0.1:8100`. |
-| `npm run generate` | Runs Module 1: scenario -> test cases -> Playwright specs -> `tsc`/dry-run validation -> coverage map. |
-| `npm test` | Runs all manual + generated Playwright specs in parallel (4 workers). |
-| `npm run test:smoke` | Runs tests tagged `@smoke`. |
-| `npm run test:regression` | Runs tests tagged `@regression`. |
-| `npm run report` | Runs Module 3: RCA analyzer, RandomForest bug predictor, metrics engine, and HTML dashboard generator. |
-| `npm run typecheck` | Runs `tsc --noEmit` across the entire TypeScript codebase. |
+| `npm run start:sut` | Start the React + Express + SQLite CineBook Pro SUT (`:3100`) |
+| `npm run start:ai` | Start the Python FastAPI + scikit-learn ML service (`:8100`) |
+| `npm run start:backend` | Start the Node.js + Express + SQLite Platform Backend (`:4100`) |
+| `npm run start:frontend` | Start the React Vite SaaS Dashboard (`:5173`) |
+| `npm run build` | Build SUT client, Backend TypeScript, and Frontend production bundle |
+| `npm run typecheck` | Run TypeScript typechecking across Root, Backend, Frontend, and SUT |
+| `npm test` | Run full Playwright test suite |
+| `npm run test:smoke` | Run `@smoke` tests |
+| `npm run test:regression` | Run `@regression` tests |
 
 ---
 
-## Measured Results Summary
+## Live College Project Demonstration Script (8 Steps)
 
-Verified across two consecutive end-to-end executions (**Run 1: Normal Mode**, **Run 2: Locator-Change + 8-Bug-Injection Mode**) covering 21 total Playwright tests (12 AI-generated + 9 manual baseline/visual specs):
+1. Open `http://localhost:5173` → **Test Case Generator**.
+2. Enter the scenario: `"User logs in, selects a movie, chooses two seats E7 and E8, completes payment using a card and receives a booking confirmation."` → click **Generate Test Cases**, then **Generate & Validate Playwright Specs** (100% `tsc` + Playwright `--list` accuracy).
+3. Go to **Test Execution** → run **Generated Specs Only** in Clean Mode → watch Playwright execute against the React SUT and pass.
+4. Go to **Self-Healing Locators** → probe `#pay-btn` in Locator-Change Mode (or run Playwright with **Locator-Change Mode (v2)** checked) → watch Python FastAPI TF-IDF + Cosine similarity locate `[data-testid="pay-now"]` and log the ranked DOM candidate list.
+5. Go to **Visual Seat Validation** → click **Capture / Reset Baseline**, then run with seats `E7, E8` and/or **Inject Seat Map Bugs** → inspect Baseline vs Current vs Pixel Diff PNG + DOM assertion pass/fail rows.
+6. Go to **Test Execution** → enable **Bug-Injection Mode (8 Bugs)** + **Locator-Change Mode (v2)** and run Playwright → watch real defects fail.
+7. Go to **Root-Cause Analysis** → click **Analyze Run Failures** → inspect categorized failures, root causes, suggested fixes, and browser/network telemetry.
+8. Open **Overview** & **Reports & Analytics** → inspect real KPIs, all 6 Recharts visualizations, and download HTML / JSON / CSV reports.
 
-| Metric | Measured Result | Details |
-| :--- | :---: | :--- |
-| **Test Generation Accuracy** | **100.0%** | 12/12 generated tests compiled (`tsc --noEmit`) & passed Playwright `--list` dry run |
-| **Defect Detection Rate** | **100.0%** | **8/8** injected bugs caught (`BUG-01` through `BUG-08`) |
-| **Automation Coverage** | **100.0%** | 16/16 features covered across all 7 application pages |
-| **Execution Time vs Manual Baseline** | **11.33s vs 945s** | **83.42× speedup** (4 parallel workers vs 45s/case manual baseline) |
-| **Bug Prediction Accuracy** | **91.78%** | `RandomForestClassifier` 5-fold stratified CV on 48 historical + live samples |
-| **Booking Workflow Pass Rate** | **100.0%** | 21/21 passed in normal mode (including 10×10 seat map `toHaveScreenshot` visual check) |
-| **Locator Healing Success Rate** | **100.0%** | **184/184** broken v2 locators healed live via TF-IDF + Cosine + Agglomerative Clustering |
+---
 
-### Generated Artifacts
-- `reports/testcases.json` — 12 schema-validated AI-generated test cases
-- `reports/generation-validation.json` — TypeScript + Playwright dry-run validation results
-- `reports/coverage.json` — Feature-to-test coverage mapping
-- `reports/dom-snapshots.json` — Recorded DOM element snapshots from baseline run
-- `reports/healing.json` — Detailed log of all 184 self-healing events (`oldLocator`, `newLocator`, `score`, `success`)
-- `reports/results.json` (`results-normal.json`, `results-locator-bug.json`) — Full execution results with logs, traces & screenshots
-- `reports/rca.json` — AI Root-Cause Analysis for all 17 defect-induced failures
-- `reports/predictions.json` — Per-module RandomForest defect risk probabilities
-- `reports/metrics.json` — Consolidated KPI summary
-- `reports/dashboard.html` — Interactive visual analytics dashboard
+## Production Deployment Architecture (GitHub + Vercel)
+
+Vercel hosts static frontends and serverless functions; it does **not** run persistent Playwright Chromium browsers, Python scikit-learn microservices, or local SQLite storage in a single frontend deploy. Deploy each tier independently:
+
+1. **Frontend (`Vercel`)**:
+   - Connect GitHub repo to Vercel using root `vercel.json` (builds `frontend/dist`).
+   - Set environment variables in Vercel Project Settings:
+     - `VITE_API_BASE_URL=https://<your-backend-host>`
+     - `VITE_SUT_URL=https://<your-sut-host>`
+2. **Platform Backend + Playwright Worker (`backend/Dockerfile`)**:
+   - Deploy on Render / Railway / Fly.io / VM with persistent volume mounted at `/app/backend/data` for SQLite `framework.db` and visual artifacts.
+   - Set `CORS_ORIGIN=https://<your-vercel-domain>`, `SUT_URL`, `AI_SERVICE_URL`, and optional `GEMINI_API_KEY` / `OPENAI_API_KEY`.
+3. **Python FastAPI ML Service (`ai-service/Dockerfile`)**:
+   - Deploy independently on Render / Railway / Cloud Run exposing port `8100`.
+4. **Demo Movie Booking SUT (`sut/Dockerfile`)**:
+   - Deploy independently exposing port `3100` (with `/app/sut` persistence if keeping bookings).
+
+---
+
+## REST API Reference
+
+- `GET /api/health` — Platform, SUT, FastAPI ML, and LLM provider status
+- `POST /api/test-cases/generate` — Generate structured test cases from plain-English scenario
+- `GET /api/test-cases` · `POST /api/test-cases` · `PUT /api/test-cases/:id` · `DELETE /api/test-cases/:id`
+- `POST /api/test-cases/regenerate` · `POST /api/test-cases/compile`
+- `GET /api/test-cases/export/json` · `GET /api/test-cases/export/csv`
+- `POST /api/tests/run` · `GET /api/tests/runs` · `GET /api/tests/runs/:id`
+- `POST /api/healing/analyze` · `GET /api/healing/history`
+- `POST /api/visual/validate` · `GET /api/visual/results`
+- `POST /api/rca/analyze` · `GET /api/rca/reports`
+- `GET /api/dashboard/metrics`
+- `GET /api/reports/export/html` · `GET /api/reports/export/json` · `GET /api/reports/export/csv`
+- `GET /api/settings` · `PUT /api/settings` · `POST /api/settings/reset-history`
+- `POST /api/sut/config` · `POST /api/sut/reset`

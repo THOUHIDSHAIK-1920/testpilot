@@ -46,6 +46,23 @@ export interface ElementSnapshot {
   selector?: string;
 }
 
+export interface HealingCandidateScore {
+  selector: string | null;
+  score: number;
+  tfidfScore: number;
+  semanticScore: number;
+  pathScore: number;
+  clusterId: number;
+  sameCluster: boolean;
+  tag: string;
+  id?: string;
+  classes?: string[];
+  text: string;
+  attributes?: Record<string, string>;
+  parentPath?: string;
+  siblings?: string[];
+}
+
 export interface HealingEvent {
   timestamp: string;
   testTitle: string;
@@ -54,9 +71,11 @@ export interface HealingEvent {
   oldLocator: string;
   newLocator: string | null;
   score: number;
+  threshold?: number;
   success: boolean;
   method?: string;
   clusterId?: number;
+  topCandidates?: HealingCandidateScore[];
 }
 
 export interface ConsoleLogEntry {

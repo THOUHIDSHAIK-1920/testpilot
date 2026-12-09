@@ -1,58 +1,21 @@
 {
-  "runId": "run-1795017878873",
-  "timestamp": "2026-11-18T16:04:38.873Z",
-  "mode": "normal",
+  "runId": "run-1796802927514",
+  "timestamp": "2026-12-09T07:55:27.514Z",
+  "mode": "all",
   "locatorChange": false,
   "bugInjection": false,
-  "totalDurationMs": 11549,
+  "totalDurationMs": 34918,
   "summary": {
-    "total": 21,
-    "passed": 21,
-    "failed": 0,
+    "total": 14,
+    "passed": 13,
+    "failed": 1,
     "skipped": 0,
     "flaky": 0
   },
   "tests": [
     {
-      "id": "tests/generated/login.generated.spec.ts::[TC-GEN-002] Reject invalid or empty login credentials with error message @regression",
-      "title": "[TC-GEN-002] Reject invalid or empty login credentials with error message @regression",
-      "file": "tests/generated/login.generated.spec.ts",
-      "suiteType": "generated",
-      "module": "Login",
-      "tags": [
-        "@regression"
-      ],
-      "status": "passed",
-      "durationMs": 1065,
-      "retries": 0,
-      "flaky": false,
-      "consoleLogs": [
-        {
-          "type": "error",
-          "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
-          "timestamp": "2026-11-18T16:04:29.105Z"
-        }
-      ],
-      "networkLogs": [
-        {
-          "method": "GET",
-          "url": "/api/config",
-          "status": 200,
-          "timestamp": "2026-11-18T16:04:28.556Z"
-        },
-        {
-          "method": "POST",
-          "url": "/api/auth/login",
-          "status": 401,
-          "timestamp": "2026-11-18T16:04:29.104Z"
-        }
-      ],
-      "domDiff": "",
-      "healingEvents": []
-    },
-    {
-      "id": "tests/generated/login.generated.spec.ts::[TC-GEN-001] Successful login with valid registered credentials @smoke @regression",
-      "title": "[TC-GEN-001] Successful login with valid registered credentials @smoke @regression",
+      "id": "tests/generated/login.generated.spec.ts::[TC-002] Authenticate registered user with valid credentials @smoke @regression",
+      "title": "[TC-002] Authenticate registered user with valid credentials @smoke @regression",
       "file": "tests/generated/login.generated.spec.ts",
       "suiteType": "generated",
       "module": "Login",
@@ -61,7 +24,7 @@
         "@regression"
       ],
       "status": "passed",
-      "durationMs": 1098,
+      "durationMs": 4733,
       "retries": 0,
       "flaky": false,
       "consoleLogs": [],
@@ -70,36 +33,35 @@
           "method": "GET",
           "url": "/api/config",
           "status": 200,
-          "timestamp": "2026-11-18T16:04:28.539Z"
+          "timestamp": "2026-12-09T07:54:57.130Z"
         },
         {
           "method": "POST",
           "url": "/api/auth/login",
           "status": 200,
-          "timestamp": "2026-11-18T16:04:29.004Z"
+          "timestamp": "2026-12-09T07:54:58.721Z"
         },
         {
           "method": "GET",
           "url": "/api/movies?bugs=false",
           "status": 200,
-          "timestamp": "2026-11-18T16:04:29.013Z"
+          "timestamp": "2026-12-09T07:54:58.939Z"
         }
       ],
       "domDiff": "",
       "healingEvents": []
     },
     {
-      "id": "tests/generated/moviedetails.generated.spec.ts::[TC-GEN-004] Inspect movie details metadata and proceed to showtime selection @smoke @regression",
-      "title": "[TC-GEN-004] Inspect movie details metadata and proceed to showtime selection @smoke @regression",
-      "file": "tests/generated/moviedetails.generated.spec.ts",
+      "id": "tests/generated/seatmap.generated.spec.ts::[TC-005] Prevent selection of already-booked seat A1 on seat map @regression",
+      "title": "[TC-005] Prevent selection of already-booked seat A1 on seat map @regression",
+      "file": "tests/generated/seatmap.generated.spec.ts",
       "suiteType": "generated",
-      "module": "MovieDetails",
+      "module": "SeatMap",
       "tags": [
-        "@smoke",
         "@regression"
       ],
       "status": "passed",
-      "durationMs": 1538,
+      "durationMs": 5740,
       "retries": 0,
       "flaky": false,
       "consoleLogs": [],
@@ -108,48 +70,53 @@
           "method": "GET",
           "url": "/api/config",
           "status": 200,
-          "timestamp": "2026-11-18T16:04:28.396Z"
+          "timestamp": "2026-12-09T07:54:57.241Z"
         },
         {
           "method": "POST",
           "url": "/api/auth/login",
           "status": 200,
-          "timestamp": "2026-11-18T16:04:28.908Z"
+          "timestamp": "2026-12-09T07:54:58.759Z"
         },
         {
           "method": "GET",
           "url": "/api/movies?bugs=false",
           "status": 200,
-          "timestamp": "2026-11-18T16:04:28.931Z"
+          "timestamp": "2026-12-09T07:54:58.945Z"
         },
         {
           "method": "GET",
           "url": "/api/movies/1",
           "status": 200,
-          "timestamp": "2026-11-18T16:04:29.130Z"
+          "timestamp": "2026-12-09T07:54:59.592Z"
         },
         {
           "method": "GET",
           "url": "/api/movies/1/showtimes",
           "status": 200,
-          "timestamp": "2026-11-18T16:04:29.424Z"
+          "timestamp": "2026-12-09T07:55:00.101Z"
+        },
+        {
+          "method": "GET",
+          "url": "/api/showtimes/ST-101/seats",
+          "status": 200,
+          "timestamp": "2026-12-09T07:55:00.649Z"
         }
       ],
       "domDiff": "",
       "healingEvents": []
     },
     {
-      "id": "tests/generated/movielist.generated.spec.ts::[TC-GEN-003] Filter movie catalog accurately using search query @smoke @regression",
-      "title": "[TC-GEN-003] Filter movie catalog accurately using search query @smoke @regression",
-      "file": "tests/generated/movielist.generated.spec.ts",
+      "id": "tests/generated/payment.generated.spec.ts::[TC-004] Reject card payment with malformed card number and invalid CVV @regression",
+      "title": "[TC-004] Reject card payment with malformed card number and invalid CVV @regression",
+      "file": "tests/generated/payment.generated.spec.ts",
       "suiteType": "generated",
-      "module": "MovieList",
+      "module": "Payment",
       "tags": [
-        "@smoke",
         "@regression"
       ],
       "status": "passed",
-      "durationMs": 1484,
+      "durationMs": 8254,
       "retries": 0,
       "flaky": false,
       "consoleLogs": [],
@@ -158,33 +125,45 @@
           "method": "GET",
           "url": "/api/config",
           "status": 200,
-          "timestamp": "2026-11-18T16:04:29.526Z"
+          "timestamp": "2026-12-09T07:54:57.266Z"
         },
         {
           "method": "POST",
           "url": "/api/auth/login",
           "status": 200,
-          "timestamp": "2026-11-18T16:04:29.914Z"
+          "timestamp": "2026-12-09T07:54:58.898Z"
         },
         {
           "method": "GET",
           "url": "/api/movies?bugs=false",
           "status": 200,
-          "timestamp": "2026-11-18T16:04:29.929Z"
+          "timestamp": "2026-12-09T07:54:58.963Z"
         },
         {
           "method": "GET",
-          "url": "/api/movies?q=Quantum&bugs=false",
+          "url": "/api/movies/1",
           "status": 200,
-          "timestamp": "2026-11-18T16:04:30.202Z"
+          "timestamp": "2026-12-09T07:54:59.640Z"
+        },
+        {
+          "method": "GET",
+          "url": "/api/movies/1/showtimes",
+          "status": 200,
+          "timestamp": "2026-12-09T07:55:00.157Z"
+        },
+        {
+          "method": "GET",
+          "url": "/api/showtimes/ST-101/seats",
+          "status": 200,
+          "timestamp": "2026-12-09T07:55:00.614Z"
         }
       ],
       "domDiff": "",
       "healingEvents": []
     },
     {
-      "id": "tests/generated/confirmation.generated.spec.ts::[TC-GEN-010] End-to-end movie ticket booking displays confirmation reference and total @smoke @regression",
-      "title": "[TC-GEN-010] End-to-end movie ticket booking displays confirmation reference and total @smoke @regression",
+      "id": "tests/generated/confirmation.generated.spec.ts::[TC-001] Book seats E7 and E8 for Interstellar Odyssey and pay by card @smoke @regression",
+      "title": "[TC-001] Book seats E7 and E8 for Interstellar Odyssey and pay by card @smoke @regression",
       "file": "tests/generated/confirmation.generated.spec.ts",
       "suiteType": "generated",
       "module": "Confirmation",
@@ -193,7 +172,7 @@
         "@regression"
       ],
       "status": "passed",
-      "durationMs": 2787,
+      "durationMs": 8780,
       "retries": 0,
       "flaky": false,
       "consoleLogs": [],
@@ -202,228 +181,51 @@
           "method": "GET",
           "url": "/api/config",
           "status": 200,
-          "timestamp": "2026-11-18T16:04:28.346Z"
+          "timestamp": "2026-12-09T07:54:57.273Z"
         },
         {
           "method": "POST",
           "url": "/api/auth/login",
           "status": 200,
-          "timestamp": "2026-11-18T16:04:28.910Z"
+          "timestamp": "2026-12-09T07:54:58.688Z"
         },
         {
           "method": "GET",
           "url": "/api/movies?bugs=false",
           "status": 200,
-          "timestamp": "2026-11-18T16:04:28.932Z"
+          "timestamp": "2026-12-09T07:54:58.902Z"
         },
         {
           "method": "GET",
           "url": "/api/movies/1",
           "status": 200,
-          "timestamp": "2026-11-18T16:04:29.133Z"
+          "timestamp": "2026-12-09T07:54:59.623Z"
         },
         {
           "method": "GET",
           "url": "/api/movies/1/showtimes",
           "status": 200,
-          "timestamp": "2026-11-18T16:04:29.272Z"
+          "timestamp": "2026-12-09T07:55:00.073Z"
         },
         {
           "method": "GET",
           "url": "/api/showtimes/ST-101/seats",
           "status": 200,
-          "timestamp": "2026-11-18T16:04:29.419Z"
+          "timestamp": "2026-12-09T07:55:00.577Z"
         },
         {
           "method": "POST",
           "url": "/api/bookings",
           "status": 200,
-          "timestamp": "2026-11-18T16:04:30.411Z"
+          "timestamp": "2026-12-09T07:55:03.486Z"
         }
       ],
       "domDiff": "",
       "healingEvents": []
     },
     {
-      "id": "tests/generated/movielist.generated.spec.ts::[TC-GEN-012] Filter movies by Animation genre and roundtrip movie details navigation @regression",
-      "title": "[TC-GEN-012] Filter movies by Animation genre and roundtrip movie details navigation @regression",
-      "file": "tests/generated/movielist.generated.spec.ts",
-      "suiteType": "generated",
-      "module": "MovieList",
-      "tags": [
-        "@regression"
-      ],
-      "status": "passed",
-      "durationMs": 1683,
-      "retries": 0,
-      "flaky": false,
-      "consoleLogs": [],
-      "networkLogs": [
-        {
-          "method": "GET",
-          "url": "/api/config",
-          "status": 200,
-          "timestamp": "2026-11-18T16:04:29.586Z"
-        },
-        {
-          "method": "POST",
-          "url": "/api/auth/login",
-          "status": 200,
-          "timestamp": "2026-11-18T16:04:29.955Z"
-        },
-        {
-          "method": "GET",
-          "url": "/api/movies?bugs=false",
-          "status": 200,
-          "timestamp": "2026-11-18T16:04:29.967Z"
-        },
-        {
-          "method": "GET",
-          "url": "/api/movies?genre=Animation&bugs=false",
-          "status": 200,
-          "timestamp": "2026-11-18T16:04:30.148Z"
-        },
-        {
-          "method": "GET",
-          "url": "/api/movies/6",
-          "status": 200,
-          "timestamp": "2026-11-18T16:04:30.697Z"
-        },
-        {
-          "method": "GET",
-          "url": "/api/movies?genre=Animation&bugs=false",
-          "status": 200,
-          "timestamp": "2026-11-18T16:04:30.920Z"
-        }
-      ],
-      "domDiff": "",
-      "healingEvents": []
-    },
-    {
-      "id": "tests/generated/payment.generated.spec.ts::[TC-GEN-009] Reject invalid credit card number and CVV on payment checkout @regression",
-      "title": "[TC-GEN-009] Reject invalid credit card number and CVV on payment checkout @regression",
-      "file": "tests/generated/payment.generated.spec.ts",
-      "suiteType": "generated",
-      "module": "Payment",
-      "tags": [
-        "@regression"
-      ],
-      "status": "passed",
-      "durationMs": 2363,
-      "retries": 0,
-      "flaky": false,
-      "consoleLogs": [
-        {
-          "type": "error",
-          "text": "Failed to load resource: the server responded with a status of 400 (Bad Request)",
-          "timestamp": "2026-11-18T16:04:31.788Z"
-        }
-      ],
-      "networkLogs": [
-        {
-          "method": "GET",
-          "url": "/api/config",
-          "status": 200,
-          "timestamp": "2026-11-18T16:04:29.812Z"
-        },
-        {
-          "method": "POST",
-          "url": "/api/auth/login",
-          "status": 200,
-          "timestamp": "2026-11-18T16:04:30.202Z"
-        },
-        {
-          "method": "GET",
-          "url": "/api/movies?bugs=false",
-          "status": 200,
-          "timestamp": "2026-11-18T16:04:30.210Z"
-        },
-        {
-          "method": "GET",
-          "url": "/api/movies/1",
-          "status": 200,
-          "timestamp": "2026-11-18T16:04:30.417Z"
-        },
-        {
-          "method": "GET",
-          "url": "/api/movies/1/showtimes",
-          "status": 200,
-          "timestamp": "2026-11-18T16:04:30.656Z"
-        },
-        {
-          "method": "GET",
-          "url": "/api/showtimes/ST-101/seats",
-          "status": 200,
-          "timestamp": "2026-11-18T16:04:30.788Z"
-        },
-        {
-          "method": "POST",
-          "url": "/api/bookings",
-          "status": 400,
-          "timestamp": "2026-11-18T16:04:31.788Z"
-        }
-      ],
-      "domDiff": "",
-      "healingEvents": []
-    },
-    {
-      "id": "tests/generated/seatmap.generated.spec.ts::[TC-GEN-007] Prevent selection of pre-booked seats on the 10x10 seat map @regression",
-      "title": "[TC-GEN-007] Prevent selection of pre-booked seats on the 10x10 seat map @regression",
-      "file": "tests/generated/seatmap.generated.spec.ts",
-      "suiteType": "generated",
-      "module": "SeatMap",
-      "tags": [
-        "@regression"
-      ],
-      "status": "passed",
-      "durationMs": 1411,
-      "retries": 0,
-      "flaky": false,
-      "consoleLogs": [],
-      "networkLogs": [
-        {
-          "method": "GET",
-          "url": "/api/config",
-          "status": 200,
-          "timestamp": "2026-11-18T16:04:31.069Z"
-        },
-        {
-          "method": "POST",
-          "url": "/api/auth/login",
-          "status": 200,
-          "timestamp": "2026-11-18T16:04:31.491Z"
-        },
-        {
-          "method": "GET",
-          "url": "/api/movies?bugs=false",
-          "status": 200,
-          "timestamp": "2026-11-18T16:04:31.508Z"
-        },
-        {
-          "method": "GET",
-          "url": "/api/movies/1",
-          "status": 200,
-          "timestamp": "2026-11-18T16:04:31.699Z"
-        },
-        {
-          "method": "GET",
-          "url": "/api/movies/1/showtimes",
-          "status": 200,
-          "timestamp": "2026-11-18T16:04:31.851Z"
-        },
-        {
-          "method": "GET",
-          "url": "/api/showtimes/ST-101/seats",
-          "status": 200,
-          "timestamp": "2026-11-18T16:04:32.026Z"
-        }
-      ],
-      "domDiff": "",
-      "healingEvents": []
-    },
-    {
-      "id": "tests/generated/seatmap.generated.spec.ts::[TC-GEN-006] Select two available seats and verify dynamic counts and total price @smoke @regression",
-      "title": "[TC-GEN-006] Select two available seats and verify dynamic counts and total price @smoke @regression",
+      "id": "tests/generated/seatmap.generated.spec.ts::[TC-003] Select seats E7, E8 and validate seat map counts and total price @smoke @regression",
+      "title": "[TC-003] Select seats E7, E8 and validate seat map counts and total price @smoke @regression",
       "file": "tests/generated/seatmap.generated.spec.ts",
       "suiteType": "generated",
       "module": "SeatMap",
@@ -432,7 +234,7 @@
         "@regression"
       ],
       "status": "passed",
-      "durationMs": 2481,
+      "durationMs": 6883,
       "retries": 0,
       "flaky": false,
       "consoleLogs": [],
@@ -441,251 +243,37 @@
           "method": "GET",
           "url": "/api/config",
           "status": 200,
-          "timestamp": "2026-11-18T16:04:31.030Z"
+          "timestamp": "2026-12-09T07:55:01.339Z"
         },
         {
           "method": "POST",
           "url": "/api/auth/login",
           "status": 200,
-          "timestamp": "2026-11-18T16:04:31.443Z"
+          "timestamp": "2026-12-09T07:55:02.372Z"
         },
         {
           "method": "GET",
           "url": "/api/movies?bugs=false",
           "status": 200,
-          "timestamp": "2026-11-18T16:04:31.456Z"
+          "timestamp": "2026-12-09T07:55:02.382Z"
         },
         {
           "method": "GET",
           "url": "/api/movies/1",
           "status": 200,
-          "timestamp": "2026-11-18T16:04:31.639Z"
+          "timestamp": "2026-12-09T07:55:02.916Z"
         },
         {
           "method": "GET",
           "url": "/api/movies/1/showtimes",
           "status": 200,
-          "timestamp": "2026-11-18T16:04:31.822Z"
+          "timestamp": "2026-12-09T07:55:03.320Z"
         },
         {
           "method": "GET",
           "url": "/api/showtimes/ST-101/seats",
           "status": 200,
-          "timestamp": "2026-11-18T16:04:31.968Z"
-        }
-      ],
-      "domDiff": "",
-      "healingEvents": []
-    },
-    {
-      "id": "tests/generated/showtime.generated.spec.ts::[TC-GEN-005] Disable sold-out showtime while allowing available screening selection @regression",
-      "title": "[TC-GEN-005] Disable sold-out showtime while allowing available screening selection @regression",
-      "file": "tests/generated/showtime.generated.spec.ts",
-      "suiteType": "generated",
-      "module": "Showtime",
-      "tags": [
-        "@regression"
-      ],
-      "status": "passed",
-      "durationMs": 1485,
-      "retries": 0,
-      "flaky": false,
-      "consoleLogs": [],
-      "networkLogs": [
-        {
-          "method": "GET",
-          "url": "/api/config",
-          "status": 200,
-          "timestamp": "2026-11-18T16:04:32.541Z"
-        },
-        {
-          "method": "POST",
-          "url": "/api/auth/login",
-          "status": 200,
-          "timestamp": "2026-11-18T16:04:33.029Z"
-        },
-        {
-          "method": "GET",
-          "url": "/api/movies?bugs=false",
-          "status": 200,
-          "timestamp": "2026-11-18T16:04:33.047Z"
-        },
-        {
-          "method": "GET",
-          "url": "/api/movies/1",
-          "status": 200,
-          "timestamp": "2026-11-18T16:04:33.262Z"
-        },
-        {
-          "method": "GET",
-          "url": "/api/movies/1/showtimes",
-          "status": 200,
-          "timestamp": "2026-11-18T16:04:33.419Z"
-        },
-        {
-          "method": "GET",
-          "url": "/api/showtimes/ST-101/seats",
-          "status": 200,
-          "timestamp": "2026-11-18T16:04:33.620Z"
-        }
-      ],
-      "domDiff": "",
-      "healingEvents": []
-    },
-    {
-      "id": "tests/generated/seatmap.generated.spec.ts::[TC-GEN-008] Enforce maximum 6 seats limit when attempting to select a 7th seat @regression",
-      "title": "[TC-GEN-008] Enforce maximum 6 seats limit when attempting to select a 7th seat @regression",
-      "file": "tests/generated/seatmap.generated.spec.ts",
-      "suiteType": "generated",
-      "module": "SeatMap",
-      "tags": [
-        "@regression"
-      ],
-      "status": "passed",
-      "durationMs": 2900,
-      "retries": 0,
-      "flaky": false,
-      "consoleLogs": [],
-      "networkLogs": [
-        {
-          "method": "GET",
-          "url": "/api/config",
-          "status": 200,
-          "timestamp": "2026-11-18T16:04:31.298Z"
-        },
-        {
-          "method": "POST",
-          "url": "/api/auth/login",
-          "status": 200,
-          "timestamp": "2026-11-18T16:04:31.697Z"
-        },
-        {
-          "method": "GET",
-          "url": "/api/movies?bugs=false",
-          "status": 200,
-          "timestamp": "2026-11-18T16:04:31.711Z"
-        },
-        {
-          "method": "GET",
-          "url": "/api/movies/1",
-          "status": 200,
-          "timestamp": "2026-11-18T16:04:31.904Z"
-        },
-        {
-          "method": "GET",
-          "url": "/api/movies/1/showtimes",
-          "status": 200,
-          "timestamp": "2026-11-18T16:04:32.088Z"
-        },
-        {
-          "method": "GET",
-          "url": "/api/showtimes/ST-101/seats",
-          "status": 200,
-          "timestamp": "2026-11-18T16:04:32.258Z"
-        }
-      ],
-      "domDiff": "",
-      "healingEvents": []
-    },
-    {
-      "id": "tests/generated/seatmap.generated.spec.ts::[TC-GEN-011] Boundary test allowing exactly 6 seats with accurate total calculation @regression",
-      "title": "[TC-GEN-011] Boundary test allowing exactly 6 seats with accurate total calculation @regression",
-      "file": "tests/generated/seatmap.generated.spec.ts",
-      "suiteType": "generated",
-      "module": "SeatMap",
-      "tags": [
-        "@regression"
-      ],
-      "status": "passed",
-      "durationMs": 2725,
-      "retries": 0,
-      "flaky": false,
-      "consoleLogs": [],
-      "networkLogs": [
-        {
-          "method": "GET",
-          "url": "/api/config",
-          "status": 200,
-          "timestamp": "2026-11-18T16:04:32.271Z"
-        },
-        {
-          "method": "POST",
-          "url": "/api/auth/login",
-          "status": 200,
-          "timestamp": "2026-11-18T16:04:32.710Z"
-        },
-        {
-          "method": "GET",
-          "url": "/api/movies?bugs=false",
-          "status": 200,
-          "timestamp": "2026-11-18T16:04:32.722Z"
-        },
-        {
-          "method": "GET",
-          "url": "/api/movies/2",
-          "status": 200,
-          "timestamp": "2026-11-18T16:04:32.993Z"
-        },
-        {
-          "method": "GET",
-          "url": "/api/movies/2/showtimes",
-          "status": 200,
-          "timestamp": "2026-11-18T16:04:33.236Z"
-        },
-        {
-          "method": "GET",
-          "url": "/api/showtimes/ST-201/seats",
-          "status": 200,
-          "timestamp": "2026-11-18T16:04:33.392Z"
-        }
-      ],
-      "domDiff": "",
-      "healingEvents": []
-    },
-    {
-      "id": "tests/manual/bug-detection.manual.spec.ts::Manual: Sold-out showtime is disabled [BUG-08] @regression",
-      "title": "Manual: Sold-out showtime is disabled [BUG-08] @regression",
-      "file": "tests/manual/bug-detection.manual.spec.ts",
-      "suiteType": "manual",
-      "module": "Showtime",
-      "tags": [
-        "@regression"
-      ],
-      "status": "passed",
-      "durationMs": 1054,
-      "retries": 0,
-      "flaky": false,
-      "consoleLogs": [],
-      "networkLogs": [
-        {
-          "method": "GET",
-          "url": "/api/config",
-          "status": 200,
-          "timestamp": "2026-11-18T16:04:34.178Z"
-        },
-        {
-          "method": "POST",
-          "url": "/api/auth/login",
-          "status": 200,
-          "timestamp": "2026-11-18T16:04:34.548Z"
-        },
-        {
-          "method": "GET",
-          "url": "/api/movies?bugs=false",
-          "status": 200,
-          "timestamp": "2026-11-18T16:04:34.555Z"
-        },
-        {
-          "method": "GET",
-          "url": "/api/movies/1",
-          "status": 200,
-          "timestamp": "2026-11-18T16:04:34.705Z"
-        },
-        {
-          "method": "GET",
-          "url": "/api/movies/1/showtimes",
-          "status": 200,
-          "timestamp": "2026-11-18T16:04:34.847Z"
+          "timestamp": "2026-12-09T07:55:03.833Z"
         }
       ],
       "domDiff": "",
@@ -701,7 +289,7 @@
         "@regression"
       ],
       "status": "passed",
-      "durationMs": 1273,
+      "durationMs": 3612,
       "retries": 0,
       "flaky": false,
       "consoleLogs": [],
@@ -710,42 +298,41 @@
           "method": "GET",
           "url": "/api/config",
           "status": 200,
-          "timestamp": "2026-11-18T16:04:34.009Z"
+          "timestamp": "2026-12-09T07:55:04.818Z"
         },
         {
           "method": "POST",
           "url": "/api/auth/login",
           "status": 200,
-          "timestamp": "2026-11-18T16:04:34.422Z"
+          "timestamp": "2026-12-09T07:55:06.066Z"
         },
         {
           "method": "GET",
           "url": "/api/movies?bugs=false",
           "status": 200,
-          "timestamp": "2026-11-18T16:04:34.432Z"
+          "timestamp": "2026-12-09T07:55:06.090Z"
         },
         {
           "method": "GET",
           "url": "/api/movies?q=Interstellar&bugs=false",
           "status": 200,
-          "timestamp": "2026-11-18T16:04:34.670Z"
+          "timestamp": "2026-12-09T07:55:06.945Z"
         }
       ],
       "domDiff": "",
       "healingEvents": []
     },
     {
-      "id": "tests/manual/login.manual.spec.ts::Manual: Valid user signs in and loads movie catalog @smoke @regression",
-      "title": "Manual: Valid user signs in and loads movie catalog @smoke @regression",
-      "file": "tests/manual/login.manual.spec.ts",
+      "id": "tests/manual/bug-detection.manual.spec.ts::Manual: Sold-out showtime is disabled [BUG-08] @regression",
+      "title": "Manual: Sold-out showtime is disabled [BUG-08] @regression",
+      "file": "tests/manual/bug-detection.manual.spec.ts",
       "suiteType": "manual",
-      "module": "Login",
+      "module": "Showtime",
       "tags": [
-        "@smoke",
         "@regression"
       ],
       "status": "passed",
-      "durationMs": 985,
+      "durationMs": 3588,
       "retries": 0,
       "flaky": false,
       "consoleLogs": [],
@@ -754,19 +341,31 @@
           "method": "GET",
           "url": "/api/config",
           "status": 200,
-          "timestamp": "2026-11-18T16:04:35.355Z"
+          "timestamp": "2026-12-09T07:55:05.536Z"
         },
         {
           "method": "POST",
           "url": "/api/auth/login",
           "status": 200,
-          "timestamp": "2026-11-18T16:04:35.853Z"
+          "timestamp": "2026-12-09T07:55:06.741Z"
         },
         {
           "method": "GET",
           "url": "/api/movies?bugs=false",
           "status": 200,
-          "timestamp": "2026-11-18T16:04:35.866Z"
+          "timestamp": "2026-12-09T07:55:06.758Z"
+        },
+        {
+          "method": "GET",
+          "url": "/api/movies/1",
+          "status": 200,
+          "timestamp": "2026-12-09T07:55:07.279Z"
+        },
+        {
+          "method": "GET",
+          "url": "/api/movies/1/showtimes",
+          "status": 200,
+          "timestamp": "2026-12-09T07:55:07.678Z"
         }
       ],
       "domDiff": "",
@@ -783,7 +382,7 @@
         "@regression"
       ],
       "status": "passed",
-      "durationMs": 2951,
+      "durationMs": 8861,
       "retries": 0,
       "flaky": false,
       "consoleLogs": [],
@@ -792,49 +391,81 @@
           "method": "GET",
           "url": "/api/config",
           "status": 200,
-          "timestamp": "2026-11-18T16:04:33.542Z"
+          "timestamp": "2026-12-09T07:55:02.434Z"
         },
         {
           "method": "POST",
           "url": "/api/auth/login",
           "status": 200,
-          "timestamp": "2026-11-18T16:04:33.889Z"
+          "timestamp": "2026-12-09T07:55:03.489Z"
         },
         {
           "method": "GET",
           "url": "/api/movies?bugs=false",
           "status": 200,
-          "timestamp": "2026-11-18T16:04:33.903Z"
+          "timestamp": "2026-12-09T07:55:03.525Z"
         },
         {
           "method": "GET",
           "url": "/api/movies/1",
           "status": 200,
-          "timestamp": "2026-11-18T16:04:34.069Z"
+          "timestamp": "2026-12-09T07:55:04.018Z"
         },
         {
           "method": "GET",
           "url": "/api/movies/1/showtimes",
           "status": 200,
-          "timestamp": "2026-11-18T16:04:34.338Z"
+          "timestamp": "2026-12-09T07:55:04.608Z"
         },
         {
           "method": "GET",
           "url": "/api/showtimes/ST-101/seats",
           "status": 200,
-          "timestamp": "2026-11-18T16:04:34.467Z"
+          "timestamp": "2026-12-09T07:55:05.004Z"
         },
         {
           "method": "POST",
           "url": "/api/bookings",
           "status": 200,
-          "timestamp": "2026-11-18T16:04:35.635Z"
+          "timestamp": "2026-12-09T07:55:08.383Z"
+        }
+      ],
+      "domDiff": "",
+      "healingEvents": []
+    },
+    {
+      "id": "tests/manual/login.manual.spec.ts::Manual: Valid user signs in and loads movie catalog @smoke @regression",
+      "title": "Manual: Valid user signs in and loads movie catalog @smoke @regression",
+      "file": "tests/manual/login.manual.spec.ts",
+      "suiteType": "manual",
+      "module": "Login",
+      "tags": [
+        "@smoke",
+        "@regression"
+      ],
+      "status": "passed",
+      "durationMs": 2833,
+      "retries": 0,
+      "flaky": false,
+      "consoleLogs": [],
+      "networkLogs": [
+        {
+          "method": "GET",
+          "url": "/api/config",
+          "status": 200,
+          "timestamp": "2026-12-09T07:55:09.172Z"
+        },
+        {
+          "method": "POST",
+          "url": "/api/auth/login",
+          "status": 200,
+          "timestamp": "2026-12-09T07:55:10.271Z"
         },
         {
           "method": "GET",
           "url": "/api/movies?bugs=false",
           "status": 200,
-          "timestamp": "2026-11-18T16:04:36.050Z"
+          "timestamp": "2026-12-09T07:55:10.296Z"
         }
       ],
       "domDiff": "",
@@ -850,14 +481,14 @@
         "@regression"
       ],
       "status": "passed",
-      "durationMs": 688,
+      "durationMs": 2542,
       "retries": 0,
       "flaky": false,
       "consoleLogs": [
         {
           "type": "error",
           "text": "Failed to load resource: the server responded with a status of 400 (Bad Request)",
-          "timestamp": "2026-11-18T16:04:36.657Z"
+          "timestamp": "2026-12-09T07:55:12.467Z"
         }
       ],
       "networkLogs": [
@@ -865,13 +496,13 @@
           "method": "GET",
           "url": "/api/config",
           "status": 200,
-          "timestamp": "2026-11-18T16:04:36.295Z"
+          "timestamp": "2026-12-09T07:55:11.347Z"
         },
         {
           "method": "POST",
           "url": "/api/auth/login",
           "status": 400,
-          "timestamp": "2026-11-18T16:04:36.657Z"
+          "timestamp": "2026-12-09T07:55:12.464Z"
         }
       ],
       "domDiff": "",
@@ -887,58 +518,46 @@
         "@regression"
       ],
       "status": "passed",
-      "durationMs": 2077,
+      "durationMs": 6250,
       "retries": 0,
       "flaky": false,
-      "consoleLogs": [
-        {
-          "type": "error",
-          "text": "Failed to load resource: the server responded with a status of 400 (Bad Request)",
-          "timestamp": "2026-11-18T16:04:36.971Z"
-        }
-      ],
+      "consoleLogs": [],
       "networkLogs": [
         {
           "method": "GET",
           "url": "/api/config",
           "status": 200,
-          "timestamp": "2026-11-18T16:04:35.262Z"
+          "timestamp": "2026-12-09T07:55:08.586Z"
         },
         {
           "method": "POST",
           "url": "/api/auth/login",
           "status": 200,
-          "timestamp": "2026-11-18T16:04:35.717Z"
+          "timestamp": "2026-12-09T07:55:09.662Z"
         },
         {
           "method": "GET",
           "url": "/api/movies?bugs=false",
           "status": 200,
-          "timestamp": "2026-11-18T16:04:35.760Z"
+          "timestamp": "2026-12-09T07:55:09.688Z"
         },
         {
           "method": "GET",
           "url": "/api/movies/2",
           "status": 200,
-          "timestamp": "2026-11-18T16:04:35.951Z"
+          "timestamp": "2026-12-09T07:55:10.208Z"
         },
         {
           "method": "GET",
           "url": "/api/movies/2/showtimes",
           "status": 200,
-          "timestamp": "2026-11-18T16:04:36.067Z"
+          "timestamp": "2026-12-09T07:55:10.674Z"
         },
         {
           "method": "GET",
           "url": "/api/showtimes/ST-201/seats",
           "status": 200,
-          "timestamp": "2026-11-18T16:04:36.182Z"
-        },
-        {
-          "method": "POST",
-          "url": "/api/bookings",
-          "status": 400,
-          "timestamp": "2026-11-18T16:04:36.969Z"
+          "timestamp": "2026-12-09T07:55:11.104Z"
         }
       ],
       "domDiff": "",
@@ -954,7 +573,7 @@
         "@regression"
       ],
       "status": "passed",
-      "durationMs": 2672,
+      "durationMs": 7636,
       "retries": 0,
       "flaky": false,
       "consoleLogs": [],
@@ -963,92 +582,37 @@
           "method": "GET",
           "url": "/api/config",
           "status": 200,
-          "timestamp": "2026-11-18T16:04:35.007Z"
+          "timestamp": "2026-12-09T07:55:08.178Z"
         },
         {
           "method": "POST",
           "url": "/api/auth/login",
           "status": 200,
-          "timestamp": "2026-11-18T16:04:35.423Z"
+          "timestamp": "2026-12-09T07:55:09.149Z"
         },
         {
           "method": "GET",
           "url": "/api/movies?bugs=false",
           "status": 200,
-          "timestamp": "2026-11-18T16:04:35.434Z"
+          "timestamp": "2026-12-09T07:55:09.163Z"
         },
         {
           "method": "GET",
           "url": "/api/movies/2",
           "status": 200,
-          "timestamp": "2026-11-18T16:04:35.637Z"
+          "timestamp": "2026-12-09T07:55:09.799Z"
         },
         {
           "method": "GET",
           "url": "/api/movies/2/showtimes",
           "status": 200,
-          "timestamp": "2026-11-18T16:04:35.885Z"
+          "timestamp": "2026-12-09T07:55:10.337Z"
         },
         {
           "method": "GET",
           "url": "/api/showtimes/ST-201/seats",
           "status": 200,
-          "timestamp": "2026-11-18T16:04:36.001Z"
-        }
-      ],
-      "domDiff": "",
-      "healingEvents": []
-    },
-    {
-      "id": "tests/manual/seat-map-visual.manual.spec.ts::Manual: Booked seats cannot be selected on 10x10 seat map [BUG-01] @regression",
-      "title": "Manual: Booked seats cannot be selected on 10x10 seat map [BUG-01] @regression",
-      "file": "tests/manual/seat-map-visual.manual.spec.ts",
-      "suiteType": "manual",
-      "module": "SeatMap",
-      "tags": [
-        "@regression"
-      ],
-      "status": "passed",
-      "durationMs": 1536,
-      "retries": 0,
-      "flaky": false,
-      "consoleLogs": [],
-      "networkLogs": [
-        {
-          "method": "GET",
-          "url": "/api/config",
-          "status": 200,
-          "timestamp": "2026-11-18T16:04:37.064Z"
-        },
-        {
-          "method": "POST",
-          "url": "/api/auth/login",
-          "status": 200,
-          "timestamp": "2026-11-18T16:04:37.513Z"
-        },
-        {
-          "method": "GET",
-          "url": "/api/movies?bugs=false",
-          "status": 200,
-          "timestamp": "2026-11-18T16:04:37.546Z"
-        },
-        {
-          "method": "GET",
-          "url": "/api/movies/1",
-          "status": 200,
-          "timestamp": "2026-11-18T16:04:37.729Z"
-        },
-        {
-          "method": "GET",
-          "url": "/api/movies/1/showtimes",
-          "status": 200,
-          "timestamp": "2026-11-18T16:04:37.887Z"
-        },
-        {
-          "method": "GET",
-          "url": "/api/showtimes/ST-101/seats",
-          "status": 200,
-          "timestamp": "2026-11-18T16:04:38.024Z"
+          "timestamp": "2026-12-09T07:55:10.745Z"
         }
       ],
       "domDiff": "",
@@ -1065,7 +629,7 @@
         "@regression"
       ],
       "status": "passed",
-      "durationMs": 2335,
+      "durationMs": 5693,
       "retries": 0,
       "flaky": false,
       "consoleLogs": [],
@@ -1074,41 +638,95 @@
           "method": "GET",
           "url": "/api/config",
           "status": 200,
-          "timestamp": "2026-11-18T16:04:36.539Z"
+          "timestamp": "2026-12-09T07:55:12.291Z"
         },
         {
           "method": "POST",
           "url": "/api/auth/login",
           "status": 200,
-          "timestamp": "2026-11-18T16:04:36.925Z"
+          "timestamp": "2026-12-09T07:55:13.371Z"
         },
         {
           "method": "GET",
           "url": "/api/movies?bugs=false",
           "status": 200,
-          "timestamp": "2026-11-18T16:04:36.940Z"
+          "timestamp": "2026-12-09T07:55:13.379Z"
         },
         {
           "method": "GET",
           "url": "/api/movies/3",
           "status": 200,
-          "timestamp": "2026-11-18T16:04:37.138Z"
+          "timestamp": "2026-12-09T07:55:13.966Z"
         },
         {
           "method": "GET",
           "url": "/api/movies/3/showtimes",
           "status": 200,
-          "timestamp": "2026-11-18T16:04:37.276Z"
+          "timestamp": "2026-12-09T07:55:14.340Z"
         },
         {
           "method": "GET",
           "url": "/api/showtimes/ST-301/seats",
           "status": 200,
-          "timestamp": "2026-11-18T16:04:37.473Z"
+          "timestamp": "2026-12-09T07:55:14.668Z"
         }
       ],
       "domDiff": "",
       "healingEvents": []
+    },
+    {
+      "id": "tests/manual/seat-map-visual.manual.spec.ts::Manual: Booked seats cannot be selected on 10x10 seat map [BUG-01] @regression",
+      "title": "Manual: Booked seats cannot be selected on 10x10 seat map [BUG-01] @regression",
+      "file": "tests/manual/seat-map-visual.manual.spec.ts",
+      "suiteType": "manual",
+      "module": "SeatMap",
+      "tags": [
+        "@regression"
+      ],
+      "status": "failed",
+      "durationMs": 13503,
+      "retries": 0,
+      "flaky": false,
+      "error": "TimeoutError: locator.waitFor: Timeout 10000ms exceeded.\nCall log:\n  - waiting for locator('[data-page=\"seats\"]') to be visible\n",
+      "stack": "TimeoutError: locator.waitFor: Timeout 10000ms exceeded.\nCall log:\n  - waiting for locator('[data-page=\"seats\"]') to be visible\n\n    at ShowtimePage.waitForView (C:\\smilewell\\movie-ticket-ai-testing\\src\\pages\\BasePage.ts:64:57)\n    at ShowtimePage.selectShowtime (C:\\smilewell\\movie-ticket-ai-testing\\src\\pages\\ShowtimePage.ts:27:16)\n    at C:\\smilewell\\movie-ticket-ai-testing\\tests\\manual\\seat-map-visual.manual.spec.ts:55:5",
+      "screenshotPath": "test-results/manual-seat-map-visual.man-c628f--seat-map-BUG-01-regression-chromium/test-failed-1.png",
+      "tracePath": "test-results/manual-seat-map-visual.man-c628f--seat-map-BUG-01-regression-chromium/trace.zip",
+      "consoleLogs": [],
+      "networkLogs": [
+        {
+          "method": "GET",
+          "url": "/api/config",
+          "status": 200,
+          "timestamp": "2026-12-09T07:55:14.086Z"
+        },
+        {
+          "method": "POST",
+          "url": "/api/auth/login",
+          "status": 200,
+          "timestamp": "2026-12-09T07:55:14.863Z"
+        },
+        {
+          "method": "GET",
+          "url": "/api/movies?bugs=false",
+          "status": 200,
+          "timestamp": "2026-12-09T07:55:14.892Z"
+        },
+        {
+          "method": "GET",
+          "url": "/api/movies/1",
+          "status": 200,
+          "timestamp": "2026-12-09T07:55:15.351Z"
+        },
+        {
+          "method": "GET",
+          "url": "/api/movies/1/showtimes",
+          "status": 200,
+          "timestamp": "2026-12-09T07:55:15.634Z"
+        }
+      ],
+      "domDiff": "{\"activePage\":\"showtimes\",\"heading\":\"Select Showtime\",\"alerts\":[],\"visibleIds\":[\"div#root\",\"button#back-to-movies-btn\",\"div#showtime-list\",\"button#select-showtime-ST-101\",\"button#select-showtime-ST-102\",\"button#select-showtime-ST-103\"]}",
+      "healingEvents": [],
+      "detectedBugId": "BUG-01"
     }
   ]
 }

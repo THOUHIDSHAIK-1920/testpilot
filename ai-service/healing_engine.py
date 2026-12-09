@@ -245,7 +245,12 @@ def heal_locator(
                 "clusterId": cand_cluster,
                 "sameCluster": bool(same_cluster),
                 "tag": cand_tag,
-                "text": str(cand.get("text", ""))[:60],
+                "id": str(cand.get("id", "")),
+                "classes": cand.get("classes") or [],
+                "text": str(cand.get("text", ""))[:80],
+                "attributes": cand.get("attributes") or {},
+                "parentPath": str(cand.get("parentPath", "")),
+                "siblings": cand.get("siblings") or [],
             }
         )
 
@@ -259,5 +264,5 @@ def heal_locator(
         "score": best["score"],
         "clusterId": best["clusterId"],
         "method": method_used,
-        "topCandidates": scored[:5],
+        "topCandidates": scored[:10],
     }

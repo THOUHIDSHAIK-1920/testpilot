@@ -1,12 +1,20 @@
 {
   "name": "movie-ticket-ai-testing-framework",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "AI-Powered Intelligent Software Testing Framework for Movie Ticket Booking Applications Using Hybrid AI and Playwright Automation",
   "private": true,
   "scripts": {
     "setup": "node scripts/setup.mjs",
+    "dev": "node scripts/dev-all.mjs",
     "start:sut": "node scripts/start-sut.mjs",
     "start:ai": "node scripts/start-ai.mjs",
+    "start:backend": "npm --prefix backend run start",
+    "start:frontend": "npm --prefix frontend run dev",
+    "build:sut": "npm --prefix sut/client run build",
+    "build:backend": "npm --prefix backend run build",
+    "build:frontend": "npm --prefix frontend run build",
+    "build": "npm run build:sut && npm run build:backend && npm run build:frontend",
+    "db:init": "npm --prefix backend run db:init",
     "generate": "npx tsx src/ai/testCaseGenerator.ts && npx tsx src/ai/scriptGenerator.ts && npx tsx src/ai/coverageMapper.ts",
     "test": "npx playwright test",
     "test:smoke": "npx playwright test --grep @smoke",
@@ -15,7 +23,7 @@
     "test:generated": "npx playwright test tests/generated",
     "report": "npx tsx scripts/run-report.ts",
     "run:all": "node scripts/run-pipeline.mjs",
-    "typecheck": "npx tsc --noEmit"
+    "typecheck": "npx tsc --noEmit && npm --prefix backend run typecheck && npm --prefix frontend run typecheck && npm --prefix sut/client run typecheck"
   },
   "dependencies": {
     "dotenv": "^16.4.7",

@@ -312,6 +312,7 @@ export class SelfHealingEngine {
         score: number;
         method?: string;
         clusterId?: number;
+        topCandidates?: HealingEvent['topCandidates'];
       };
 
       const event: HealingEvent = {
@@ -322,9 +323,11 @@ export class SelfHealingEngine {
         oldLocator: primarySelector,
         newLocator: data.bestSelector,
         score: data.score,
+        threshold: CONFIG.healingThreshold,
         success: Boolean(data.healed && data.bestSelector),
         method: data.method,
         clusterId: data.clusterId,
+        topCandidates: data.topCandidates || [],
       };
 
       this.sessionEvents.push(event);

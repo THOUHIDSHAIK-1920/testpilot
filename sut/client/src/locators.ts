@@ -1,0 +1,291 @@
+export interface LocatorSpec {
+  id?: string;
+  v2Id?: string;
+  testid: string;
+  v2Testid: string;
+  cls: string;
+  v2Cls: string;
+}
+
+export const LOCATOR_MAP: Record<string, LocatorSpec> = {
+  loginForm: {
+    id: 'login-form',
+    v2Id: 'auth-panel-form-v2',
+    testid: 'login-form',
+    v2Testid: 'auth-panel-form-v2',
+    cls: 'login-form',
+    v2Cls: 'auth-form-v2',
+  },
+  loginEmail: {
+    id: 'login-email',
+    v2Id: 'auth-email-field-v2',
+    testid: 'login-email',
+    v2Testid: 'auth-email-field-v2',
+    cls: 'login-email-input',
+    v2Cls: 'user-identifier-v2',
+  },
+  loginPassword: {
+    id: 'login-password',
+    v2Id: 'auth-secret-field-v2',
+    testid: 'login-password',
+    v2Testid: 'auth-secret-field-v2',
+    cls: 'login-password-input',
+    v2Cls: 'user-passcode-v2',
+  },
+  loginSubmit: {
+    id: 'login-submit',
+    v2Id: 'signin-primary-cta-v2',
+    testid: 'login-submit',
+    v2Testid: 'signin-primary-cta-v2',
+    cls: 'login-submit-btn',
+    v2Cls: 'auth-submit-v2',
+  },
+  loginError: {
+    id: 'login-error',
+    v2Id: 'auth-feedback-banner-v2',
+    testid: 'login-error',
+    v2Testid: 'auth-feedback-banner-v2',
+    cls: 'login-error-msg',
+    v2Cls: 'auth-alert-v2',
+  },
+
+  searchInput: {
+    id: 'search-movies-input',
+    v2Id: 'catalog-query-box-v2',
+    testid: 'search-movies-input',
+    v2Testid: 'catalog-query-box-v2',
+    cls: 'movie-search-input',
+    v2Cls: 'film-filter-input-v2',
+  },
+  genreSelect: {
+    id: 'genre-filter-select',
+    v2Id: 'catalog-category-select-v2',
+    testid: 'genre-filter-select',
+    v2Testid: 'catalog-category-select-v2',
+    cls: 'genre-select',
+    v2Cls: 'film-genre-picker-v2',
+  },
+  searchBtn: {
+    id: 'search-movies-btn',
+    v2Id: 'catalog-search-trigger-v2',
+    testid: 'search-movies-btn',
+    v2Testid: 'catalog-search-trigger-v2',
+    cls: 'search-btn',
+    v2Cls: 'filter-apply-v2',
+  },
+  moviesGrid: {
+    id: 'movies-grid',
+    v2Id: 'catalog-cards-container-v2',
+    testid: 'movies-grid',
+    v2Testid: 'catalog-cards-container-v2',
+    cls: 'movies-grid',
+    v2Cls: 'film-gallery-v2',
+  },
+  movieCard: {
+    id: undefined,
+    v2Id: undefined,
+    testid: 'movie-card',
+    v2Testid: 'film-card-v2',
+    cls: 'movie-card',
+    v2Cls: 'film-card-v2',
+  },
+
+  detailsHeading: {
+    id: 'movie-details-title',
+    v2Id: 'film-overview-heading-v2',
+    testid: 'movie-details-title',
+    v2Testid: 'film-overview-heading-v2',
+    cls: 'details-title',
+    v2Cls: 'film-headline-v2',
+  },
+  detailsSynopsis: {
+    id: 'movie-details-synopsis',
+    v2Id: 'film-plot-summary-v2',
+    testid: 'movie-details-synopsis',
+    v2Testid: 'film-plot-summary-v2',
+    cls: 'details-synopsis',
+    v2Cls: 'film-description-v2',
+  },
+  bookShowtimesBtn: {
+    id: 'select-showtime-btn',
+    v2Id: 'choose-screening-cta-v2',
+    testid: 'select-showtime-btn',
+    v2Testid: 'choose-screening-cta-v2',
+    cls: 'select-showtime-btn',
+    v2Cls: 'view-schedule-v2',
+  },
+  backToMoviesBtn: {
+    id: 'back-to-movies-btn',
+    v2Id: 'return-catalog-btn-v2',
+    testid: 'back-to-movies-btn',
+    v2Testid: 'return-catalog-btn-v2',
+    cls: 'back-movies-btn',
+    v2Cls: 'catalog-back-v2',
+  },
+
+  showtimeList: {
+    id: 'showtime-list',
+    v2Id: 'screening-schedule-list-v2',
+    testid: 'showtime-list',
+    v2Testid: 'screening-schedule-list-v2',
+    cls: 'showtime-list',
+    v2Cls: 'schedule-rows-v2',
+  },
+
+  seatGrid: {
+    id: 'seat-grid',
+    v2Id: 'auditorium-matrix-v2',
+    testid: 'seat-grid',
+    v2Testid: 'auditorium-matrix-v2',
+    cls: 'seat-grid',
+    v2Cls: 'auditorium-matrix-v2',
+  },
+  seatError: {
+    id: 'seat-error',
+    v2Id: 'seat-validation-notice-v2',
+    testid: 'seat-error',
+    v2Testid: 'seat-validation-notice-v2',
+    cls: 'seat-error-msg',
+    v2Cls: 'seat-limit-alert-v2',
+  },
+  availableCount: {
+    id: 'count-available',
+    v2Id: 'stat-open-seats-v2',
+    testid: 'count-available',
+    v2Testid: 'stat-open-seats-v2',
+    cls: 'stat-value',
+    v2Cls: 'metric-open-v2',
+  },
+  selectedCount: {
+    id: 'count-selected',
+    v2Id: 'stat-chosen-seats-v2',
+    testid: 'count-selected',
+    v2Testid: 'stat-chosen-seats-v2',
+    cls: 'stat-value',
+    v2Cls: 'metric-chosen-v2',
+  },
+  bookedCount: {
+    id: 'count-booked',
+    v2Id: 'stat-reserved-seats-v2',
+    testid: 'count-booked',
+    v2Testid: 'stat-reserved-seats-v2',
+    cls: 'stat-value',
+    v2Cls: 'metric-reserved-v2',
+  },
+  totalPrice: {
+    id: 'seat-total-price',
+    v2Id: 'order-subtotal-amount-v2',
+    testid: 'seat-total-price',
+    v2Testid: 'order-subtotal-amount-v2',
+    cls: 'total-price-value',
+    v2Cls: 'checkout-sum-v2',
+  },
+  proceedPaymentBtn: {
+    id: 'proceed-to-payment-btn',
+    v2Id: 'checkout-continue-action-v2',
+    testid: 'proceed-to-payment-btn',
+    v2Testid: 'checkout-continue-action-v2',
+    cls: 'proceed-payment-btn',
+    v2Cls: 'seat-next-step-v2',
+  },
+
+  cardHolder: {
+    id: 'card-holder-input',
+    v2Id: 'billing-name-field-v2',
+    testid: 'card-holder-input',
+    v2Testid: 'billing-name-field-v2',
+    cls: 'card-holder-input',
+    v2Cls: 'payer-name-v2',
+  },
+  cardNumber: {
+    id: 'card-number-input',
+    v2Id: 'billing-pan-field-v2',
+    testid: 'card-number-input',
+    v2Testid: 'billing-pan-field-v2',
+    cls: 'card-number-input',
+    v2Cls: 'payer-card-v2',
+  },
+  cardExpiry: {
+    id: 'card-expiry-input',
+    v2Id: 'billing-exp-field-v2',
+    testid: 'card-expiry-input',
+    v2Testid: 'billing-exp-field-v2',
+    cls: 'card-expiry-input',
+    v2Cls: 'payer-expiry-v2',
+  },
+  cardCvv: {
+    id: 'card-cvv-input',
+    v2Id: 'billing-cvc-field-v2',
+    testid: 'card-cvv-input',
+    v2Testid: 'billing-cvc-field-v2',
+    cls: 'card-cvv-input',
+    v2Cls: 'payer-cvv-v2',
+  },
+  paymentError: {
+    id: 'payment-error',
+    v2Id: 'billing-error-notice-v2',
+    testid: 'payment-error',
+    v2Testid: 'billing-error-notice-v2',
+    cls: 'payment-error-msg',
+    v2Cls: 'checkout-alert-v2',
+  },
+  paymentTotal: {
+    id: 'payment-total-amount',
+    v2Id: 'billing-grand-total-v2',
+    testid: 'payment-total-amount',
+    v2Testid: 'billing-grand-total-v2',
+    cls: 'payment-total-value',
+    v2Cls: 'checkout-due-v2',
+  },
+  // Notice: in Locator-Change Mode, #pay-btn intentionally drops its ID and exposes [data-testid="pay-now"]!
+  payNowBtn: {
+    id: 'pay-btn',
+    v2Id: undefined,
+    testid: 'pay-btn',
+    v2Testid: 'pay-now',
+    cls: 'pay-now-btn',
+    v2Cls: 'submit-payment-v2',
+  },
+
+  confirmationBanner: {
+    id: 'confirmation-banner',
+    v2Id: 'ticket-confirmed-badge-v2',
+    testid: 'confirmation-banner',
+    v2Testid: 'ticket-confirmed-badge-v2',
+    cls: 'confirmation-banner',
+    v2Cls: 'receipt-status-v2',
+  },
+  bookingReference: {
+    id: 'booking-reference',
+    v2Id: 'reservation-code-v2',
+    testid: 'booking-reference',
+    v2Testid: 'reservation-code-v2',
+    cls: 'confirmation-ref',
+    v2Cls: 'receipt-code-v2',
+  },
+  confirmationTotal: {
+    id: 'confirmation-total',
+    v2Id: 'receipt-paid-amount-v2',
+    testid: 'confirmation-total',
+    v2Testid: 'receipt-paid-amount-v2',
+    cls: 'confirmation-total-value',
+    v2Cls: 'receipt-total-v2',
+  },
+  bookAnotherBtn: {
+    id: 'book-another-btn',
+    v2Id: 'new-reservation-cta-v2',
+    testid: 'book-another-btn',
+    v2Testid: 'new-reservation-cta-v2',
+    cls: 'book-another-btn',
+    v2Cls: 'return-home-v2',
+  },
+};
+
+export function getLocAttrs(key: string, v2: boolean) {
+  const entry = LOCATOR_MAP[key];
+  return {
+    id: v2 ? entry.v2Id : entry.id,
+    'data-testid': v2 ? entry.v2Testid : entry.testid,
+    semanticClass: v2 ? entry.v2Cls : entry.cls,
+  };
+}

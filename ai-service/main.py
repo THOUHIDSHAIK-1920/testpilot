@@ -100,5 +100,6 @@ def predict(req: PredictRequest) -> Dict[str, Any]:
 
 
 if __name__ == "__main__":
+    host = os.environ.get("AI_HOST", "127.0.0.1")
     port = int(os.environ.get("AI_PORT", "8100"))
-    uvicorn.run("main:app", host="127.0.0.1", port=port, reload=False)
+    uvicorn.run("main:app", host=host, port=port, reload=False)

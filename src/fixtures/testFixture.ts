@@ -4,17 +4,21 @@ import { ConfirmationPage } from '../pages/ConfirmationPage';
 import { LoginPage } from '../pages/LoginPage';
 import { MovieDetailsPage } from '../pages/MovieDetailsPage';
 import { MovieListPage } from '../pages/MovieListPage';
+import { MoviePage } from '../pages/MoviePage';
 import { PaymentPage } from '../pages/PaymentPage';
 import { SeatMapPage } from '../pages/SeatMapPage';
+import { SeatSelectionPage } from '../pages/SeatSelectionPage';
 import { ShowtimePage } from '../pages/ShowtimePage';
 import { SelfHealingEngine } from './selfHealing';
 
 export interface CineBookFixtures {
   healer: SelfHealingEngine;
   loginPage: LoginPage;
+  moviePage: MoviePage;
   movieListPage: MovieListPage;
   movieDetailsPage: MovieDetailsPage;
   showtimePage: ShowtimePage;
+  seatSelectionPage: SeatSelectionPage;
   seatMapPage: SeatMapPage;
   paymentPage: PaymentPage;
   confirmationPage: ConfirmationPage;
@@ -95,6 +99,9 @@ export const test = base.extend<CineBookFixtures>({
   loginPage: async ({ page, healer }, use) => {
     await use(new LoginPage(page, healer));
   },
+  moviePage: async ({ page, healer }, use) => {
+    await use(new MoviePage(page, healer));
+  },
   movieListPage: async ({ page, healer }, use) => {
     await use(new MovieListPage(page, healer));
   },
@@ -103,6 +110,9 @@ export const test = base.extend<CineBookFixtures>({
   },
   showtimePage: async ({ page, healer }, use) => {
     await use(new ShowtimePage(page, healer));
+  },
+  seatSelectionPage: async ({ page, healer }, use) => {
+    await use(new SeatSelectionPage(page, healer));
   },
   seatMapPage: async ({ page, healer }, use) => {
     await use(new SeatMapPage(page, healer));

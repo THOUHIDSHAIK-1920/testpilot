@@ -1,9 +1,17 @@
 const express = require('express');
+const fs = require('fs');
 const path = require('path');
 const { getDb, resetDatabase } = require('./db');
 
 const app = express();
 app.use(express.json());
+app.use((req, res, next) => {
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Access-Control-Allow-Methods', 'GET,POST,PUT,DELETE,OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type,x-bug-injection');
+  if (req.method === 'OPTIONS') return res.sendStatus(204);
+  next();
+});
 
 const PORT = Number(process.env.SUT_PORT || 3100);
 
@@ -34,8 +42,10 @@ function isBugActive(req) {
   return runtimeFlags.bugInjection;
 }
 
-// Serve static SPA assets
-app.use(express.static(path.join(__dirname, 'public')));
+// Serve built React SUT SPA (falls back to legacy public/ if dist does not exist)
+const distDir = path.join(__dirname, 'dist');
+const staticDir = fs.existsSync(distDir) ? distDir : path.join(__dirname, 'public');
+app.use(express.static(staticDir));
 
 app.get('/api/health', (_req, res) => {
   res.json({
@@ -283,6 +293,12 @@ app.post('/api/bookings', (req, res) => {
   });
 });
 
+app.get('/api/bookings', (_req, res) => {
+  const db = getDb();
+  const bookings = db.prepare('SELECT * FROM bookings ORDER BY id DESC LIMIT 50').all();
+  res.json({ bookings });
+});
+
 app.get('/api/bookings/:ref', (req, res) => {
   const db = getDb();
   const booking = db.prepare('SELECT * FROM bookings WHERE booking_ref = ?').get(req.params.ref);
@@ -300,7 +316,7 @@ app.use('/reports', express.static(path.join(__dirname, '..', 'reports')));
 
 // Fallback to index.html for SPA routes
 app.get('*', (_req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'index.html'));
+  res.sendFile(path.join(staticDir, 'index.html'));
 });
 
 // Initialize SQLite on startup

@@ -20,7 +20,7 @@ export class PaymentPage extends BasePage {
     cardCvvInput: '#card-cvv-input',
     paymentError: '#payment-error',
     paymentTotal: '#payment-total-amount',
-    payNowBtn: '#pay-now-btn',
+    payNowBtn: '#pay-btn',
   };
 
   constructor(page: Page, healer: SelfHealingEngine) {
